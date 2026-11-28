@@ -1,0 +1,20 @@
+# Pour aller plus loin : Argo CD derrière le Gateway.
+# Ce fichier ne va PAS dans k8s/ : il appartient au namespace argocd, appliquez-le à la main
+# (kubectl apply -f tp5/bonus/argocd-route.yaml).
+# Il faut aussi qu'argocd-server parle HTTP au Gateway : configs.params."server.insecure": true
+# dans tp5/argocd-values.yaml, puis helm upgrade.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  parentRefs:
+    # Le Gateway est dans un autre namespace : il faut le préciser.
+    - name: vote
+      namespace: vote
+  hostnames: [argocd.<EXTERNAL-IP>.sslip.io]
+  rules:
+    - backendRefs:
+        - name: argocd-server
+          port: 80

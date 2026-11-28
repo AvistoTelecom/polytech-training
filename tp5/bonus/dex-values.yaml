@@ -1,0 +1,29 @@
+# Pour aller plus loin : se connecter à Argo CD avec son compte GitHub, via Dex.
+# Documentation : https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/#dex
+# Ajoutez ces clefs à tp5/argocd-values.yaml (sans dupliquer la clef "configs"), puis helm upgrade.
+configs:
+  cm:
+    # TODO : l'URL publique d'Argo CD, celle de votre navigateur (https://<EXTERNAL-IP>).
+    url: TODO
+    dex.config: |
+      connectors:
+        - type: github
+          id: github
+          name: GitHub
+          config:
+            # TODO : le Client ID de votre OAuth App GitHub.
+            clientID: TODO
+            # Référence vers la clef dex.github.clientSecret du Secret argocd-secret (voir plus bas) :
+            # le secret n'est jamais écrit dans ce fichier.
+            clientSecret: $dex.github.clientSecret
+  secret:
+    # Ne commitez PAS ce fichier avec le secret dedans. Passez-le plutôt en ligne de commande :
+    # helm upgrade ... --set configs.secret.extra.dex\\.github\\.clientSecret=<secret>
+    extra: {}
+  rbac:
+    # TODO : le rôle de tout utilisateur connecté qui n'est pas cité dans policy.csv.
+    policy.default: TODO
+    # TODO : donner role:admin à votre compte GitHub.
+    # Syntaxe : g, <login GitHub>, role:admin   (https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
+    policy.csv: |
+      TODO

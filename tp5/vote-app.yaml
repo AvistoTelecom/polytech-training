@@ -1,0 +1,23 @@
+# L'Application Argo CD qui déploie le dossier k8s/ de votre fork.
+# Documentation : https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vote
+  # Les Applications vivent dans le namespace d'Argo CD, pas dans celui de l'application.
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # TODO : l'URL HTTPS de VOTRE fork.
+    repoURL: https://github.com/<VOTRE-COMPTE>/polytech-training
+    # TODO : la branche à suivre.
+    targetRevision: TODO
+    # TODO : le dossier qui contient les manifestes, relatif à la racine du dépôt.
+    path: TODO
+  destination:
+    # Le cluster sur lequel tourne Argo CD lui-même.
+    server: https://kubernetes.default.svc
+    # TODO : le namespace de l'application (celui du TP4).
+    namespace: TODO
+  # Pas de syncPolicy pour l'instant : la synchronisation se fera à la main.

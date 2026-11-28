@@ -63,6 +63,12 @@ export POSTGRES_URL=postgres://postgres:postgres@localhost:5432/postgres
 cd microservices/vote && go run .
 ```
 
+## Kubernetes, CI et GitOps
+
+`k8s/` contient les manifestes Kubernetes de l'application (TP4). `tp5/` contient les squelettes du TP5, à compléter (les `TODO`) : les valeurs Helm d'Argo CD (`argocd-values.yaml`), l'Application Argo CD qui déploie `k8s/` depuis votre fork (`vote-app.yaml`), et dans `tp5/bonus/` ceux des parties « Pour aller plus loin » (connexion GitHub via Dex, Gateway API, Argo Rollouts).
+
+La CI (`.github/workflows/ci.yaml`) lance les tests Go des trois microservices, avec leur couverture, à chaque push et pull request.
+
 ## Test de charge
 
 `load-testing/` contient un script [k6](https://grafana.com/docs/k6/latest/) qui simule des votants, voir [load-testing/README.md](load-testing/README.md).
