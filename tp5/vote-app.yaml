@@ -21,3 +21,5 @@ spec:
     # TODO : le namespace de l'application (celui du TP4).
     namespace: TODO
   # Pas de syncPolicy pour l'instant : la synchronisation se fera à la main.
+  # Partie « Laisser Argo CD synchroniser » : décommentez la ligne suivante.
+  # syncPolicy: {automated: {prune: true, selfHeal: true}}
