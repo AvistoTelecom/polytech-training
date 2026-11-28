@@ -1,0 +1,25 @@
+# Pour aller plus loin : déploiement progressif (canary) du vote avec Argo Rollouts.
+# Documentation : https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+# Un Rollout remplace le Deployment : son "template" est exactement celui de k8s/vote-deployment.yaml.
+# Copiez ce fichier à la place de k8s/vote-deployment.yaml une fois complété.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: vote
+  labels:
+    app: vote
+spec:
+  # Sans routeur de trafic, le poids d'un canary est approché par le nombre de Pods :
+  # avec 5 répliques, 20 % = 1 Pod.
+  replicas: 5
+  selector:
+    matchLabels:
+      app: vote
+  template:
+    # TODO : recopiez ici le bloc template de k8s/vote-deployment.yaml (metadata et spec).
+  strategy:
+    canary:
+      steps:
+        # TODO : 20 % du trafic, puis une pause sans durée (on attend une promotion manuelle),
+        # puis 60 % pendant 30 secondes, avant de passer à 100 %.
+        - setWeight: 0

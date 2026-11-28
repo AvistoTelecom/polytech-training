@@ -1,0 +1,17 @@
+# Valeurs Helm du chart argo/argo-cd pour le TP5.
+# Toutes les clefs possibles : helm show values argo/argo-cd
+# Remplacez chaque TODO, puis :
+#   helm install argocd argo/argo-cd -n argocd --create-namespace -f tp5/argocd-values.yaml
+
+server:
+  service:
+    # TODO : le type de Service qui donne une adresse IP publique (voir TP4).
+    type: ClusterIP
+
+# Notre cluster n'a qu'un petit nœud : on coupe ce dont le TP n'a pas besoin.
+notifications:
+  # TODO : désactiver le contrôleur de notifications.
+  enabled: true
+applicationSet:
+  # TODO : ce composant n'a pas de clef "enabled" ; arrêtez-le en lui donnant 0 réplique.
+  replicas: 1

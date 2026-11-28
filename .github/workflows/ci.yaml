@@ -1,0 +1,33 @@
+name: ci
+
+# Tests the Go services on every push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [microservices/vote, microservices/worker, microservices/result]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ${{ matrix.dir }}/go.mod
+          cache-dependency-path: ${{ matrix.dir }}/go.sum
+
+      - name: Test
+        working-directory: ${{ matrix.dir }}
+        run: go test -race -coverprofile=coverage.out ./...
+
+      - name: Coverage
+        working-directory: ${{ matrix.dir }}
+        run: |
+          echo "### Couverture de ${{ matrix.dir }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          go tool cover -func=coverage.out >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
