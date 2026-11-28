@@ -1,0 +1,4 @@
+# Point de départ du TP2 : copiez le dossier tp2/ à côté du dépôt cloné, puis complétez ce fichier.
+services:
+  valkey:
+    image: valkey/valkey:9
